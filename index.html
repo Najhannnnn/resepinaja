@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Resep Masakan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: #f8f8f8;
+    }
+
+    /* HEADER */
+    header {
+      background-image: url('logo.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid white;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .search-bar {
+      flex: 1;
+      margin: 0 30px;
+      text-align: center;
+    }
+
+    .search-bar input {
+      width: 60%;
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      box-shadow: 0 0 8px rgba(0, 183, 27, 0.6);
+      transform: scale(1.02);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 3px;
+      background: white;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffe600;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* SECTION RESEP */
+    section {
+      padding: 50px 40px;
+    }
+
+    section h2 {
+      color: #00b71b;
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    section p {
+      text-align: center;
+      color: #555;
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    .resep-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding-bottom: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .resep-container::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .resep-container::-webkit-scrollbar-thumb {
+      background-color: #ccc;
+      border-radius: 5px;
+    }
+
+    .card {
+      flex: 0 0 auto;
+      width: 250px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card .info {
+      padding: 15px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #b3e0ff;
+      color: #00b71b;
+      border-radius: 10px;
+      padding: 3px 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 16px;
+      color: #333;
+      margin: 5px 0;
+    }
+
+    .card a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-image: url('logo.png');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      font-weight: bold;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .footer:hover {
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo Website">
+    </div>
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Mau masak apa hari ini...">
+    </div>
+    <nav>
+      <a href="resep.html">RESEP</a>
+      <a href="rekomendasi.html">REKOMENDASI</a>
+      <a href="rating.html">RATING</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Resep Pilihan</h2>
+    <p>Temukan Resep pilihan untuk moodbooster terbaik hari ini!</p>
+
+    <div class="resep-container">
+      <div class="card">
+        <a href="sate.html">
+          <img src="sate2.jpeg" alt="Sate Ayam Madura">
+          <div class="info">
+            <span class="badge">1 Resep</span>
+            <h3>Sate Ayam Madura</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="bakso.html">
+          <img src="bakso.jpg" alt="Bakso">
+          <div class="info">
+            <span class="badge">2 Resep</span>
+            <h3>Bakso Pakde Kumis</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="rendang.html">
+          <img src="rendang.jpg" alt="Rendang">
+          <div class="info">
+            <span class="badge">3 Resep</span>
+            <h3>Rendang Uni</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="soto.html">
+          <img src="soto.jpg" alt="Soto Ayam">
+          <div class="info">
+            <span class="badge">4 Resep</span>
+            <h3>Soto Ayam Lamongan</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="nasigoreng.html">
+          <img src="nasigoreng3.jpg" alt="Nasi Goreng">
+          <div class="info">
+            <span class="badge">5 Resep</span>
+            <h3>Nasi Goreng Spesial</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="bubur.html">
+          <img src="bubur.jpg" alt="Bubur Jawa">
+          <div class="info">
+            <span class="badge">6 Resep</span>
+            <h3>Bubur Jawa</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Syarat & Ketentuan | Kebijakan Privasi
+  </div>
+
+  <script>
+    function searchRecipe() {
+      let input = document.getElementById("search").value.toLowerCase().trim();
+      let link = "";
+
+      if (input.includes("mie")) link = "mie.html";
+      else if (input.includes("sate")) link = "sate.html";
+      else if (input.includes("bakso")) link = "bakso.html";
+      else if (input.includes("rendang")) link = "rendang.html";
+      else if (input.includes("soto")) link = "soto.html";
+      else if (input.includes("nasi")) link = "nasigoreng.html";
+      else if (input.includes("bubur")) link = "bubur.html";
+
+      if (link) window.location.href = link;
+      else alert("Resep tidak ditemukan. Coba ketik: sate, bakso, rendang, soto, nasi goreng, atau bubur.");
+    }
+
+    document.getElementById("search").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        searchRecipe();
+      }
+    });
+  </script>
+
+</body>
+</html>

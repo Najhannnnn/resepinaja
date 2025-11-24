@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sate Ayam Madura</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: #f8f8f8;
+    }
+
+    /* HEADER */
+    header {
+      background-image: url('logo.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid white;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 3px;
+      background: white;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffe600;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* KONTEN RESEP */
+    .content {
+      max-width: 800px;
+      margin: 60px auto;
+      background: white;
+      border-radius: 15px;
+      padding: 30px 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #00b71b;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .content img {
+      display: block;
+      margin: 0 auto 20px;
+      border-radius: 12px;
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+    }
+
+    h3 {
+      color: #00b71b;
+      margin-top: 25px;
+    }
+
+    ul, ol {
+      line-height: 1.7;
+      color: #333;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-image: url('logo.png');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      font-weight: bold;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .footer:hover {
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo Website">
+    </div>
+    <nav>
+      <a href="index.html">BERANDA</a>
+      <a href="resep.html">RESEP</a>
+      <a href="rekomendasi.html">REKOMENDASI</a>
+      <a href="rating.html">RATING</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <h1>Resep Sate Ayam Madura</h1>
+    <img src="sate2.jpeg" alt="Sate Ayam Madura">
+
+    <h3>Bahan-Bahan:</h3>
+    <ul>
+      <li>500 gram daging ayam, potong dadu kecil</li>
+      <li>10 tusuk sate bambu</li>
+      <li>3 siung bawang putih</li>
+      <li>5 butir bawang merah</li>
+      <li>3 sdm kecap manis</li>
+      <li>1 sdm minyak goreng</li>
+      <li>1 sdt garam dan lada secukupnya</li>
+    </ul>
+
+    <h3>Bumbu Kacang:</h3>
+    <ul>
+      <li>150 gram kacang tanah goreng</li>
+      <li>3 siung bawang putih</li>
+      <li>5 cabai merah keriting</li>
+      <li>2 sdm kecap manis</li>
+      <li>Garam dan air hangat secukupnya</li>
+    </ul>
+
+    <h3>Cara Membuat:</h3>
+    <ol>
+      <li>Haluskan bawang putih, bawang merah, garam, dan lada. Campur dengan kecap manis dan minyak goreng, lalu marinasi ayam selama 30 menit.</li>
+      <li>Tusuk ayam ke tusukan sate, lalu bakar hingga matang sambil sesekali dioles bumbu marinasi.</li>
+      <li>Haluskan semua bahan bumbu kacang, tambahkan air hangat hingga kental.</li>
+      <li>Sajikan sate dengan bumbu kacang dan kecap manis di atasnya.</li>
+    </ol>
+
+    <p style="text-align:center; font-weight:bold; color:#555; margin-top:25px;">
+      🍢 Selamat menikmati Sate Ayam Madura yang gurih dan nikmat!
+    </p>
+  </div>
+
+  <div class="footer">
+    Syarat & Ketentuan | Kebijakan Privasi
+  </div>
+
+</body>
+</html>

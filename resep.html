@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daftar Resep</title>
+
+  <style>
+    /* ----------------- Reset & Base ----------------- */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f6f6f6;
+      color: #222;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ----------------- HEADER ----------------- */
+    header.site-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 30px;
+      background-image: url('logo.png');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .brand .logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      background: #fff;
+    }
+
+    .brand .logo img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #00b71b;
+      letter-spacing: 0.4px;
+    }
+
+    /* ----------------- LAYOUT ----------------- */
+    .container {
+      display:flex;
+      min-height: calc(100vh - 140px);
+      gap: 30px;
+    }
+
+    /* ----------------- SIDEBAR ----------------- */
+    .sidebar {
+      width: 240px;
+      background: #fff;
+      padding: 24px;
+      box-shadow: 4px 0 18px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 84px;
+      height: calc(100vh - 100px);
+    }
+
+    .sidebar h3 {
+      margin: 0 0 14px 0;
+      color: #00b71b;
+      font-size: 20px;
+    }
+
+    .sidebar ul { list-style: none; padding: 0; margin:0; }
+    .sidebar li { margin-bottom: 10px; }
+
+    .sidebar a {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:9px 12px;
+      border-radius: 10px;
+      color:#333;
+      font-weight:600;
+      transition: all .18s;
+    }
+
+    .sidebar a:hover {
+      background: linear-gradient(90deg, #f0fff3, #e6fff6);
+      color:#007a2b;
+      transform: translateX(4px);
+    }
+
+    .active-cat {
+      background: linear-gradient(90deg, #e9ffe9, #d8ffe6) !important;
+      color: #00b71b !important;
+      transform: translateX(4px);
+    }
+
+    .cat-icon {
+      width:34px;
+      height:34px;
+      border-radius:8px;
+      background:#f3f3f3;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:14px;
+    }
+
+    /* ----------------- CONTENT ----------------- */
+    .content {
+      flex:1;
+      padding: 36px 48px;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    /* ----------------- CARD ----------------- */
+    .card {
+      display:block;
+      background:#fff;
+      border-radius: 14px;
+      overflow:hidden;
+      box-shadow: 0 4px 14px rgba(14,14,14,0.06);
+      transition: transform .22s ease, box-shadow .22s ease;
+      text-align:center;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 12px 36px rgba(12,12,12,0.12);
+    }
+
+    .card img {
+      width:100%;
+      height:170px;
+      object-fit:cover;
+      transition: transform .45s;
+    }
+
+    .card:hover img { transform: scale(1.05); }
+
+    .info { padding:14px; }
+
+    .badge {
+      display:inline-block;
+      background: #bfefff;
+      color: #007b33;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size:12px;
+      margin-bottom:8px;
+      font-weight:700;
+    }
+
+    .card h3 {
+      margin:8px 0 4px;
+      font-size:16px;
+      color:#222;
+    }
+
+    /* ----------------- FOOTER ----------------- */
+    footer.site-footer {
+      margin-top: 28px;
+      padding: 28px 20px;
+      text-align:center;
+      color: #fff;
+      font-weight:700;
+      letter-spacing:0.6px;
+      background-image: url('logo.png');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
+    }
+
+    footer .small {
+      background: rgba(0,0,0,0.20);
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    /* ----------------- RESPONSIVE ----------------- */
+    @media (max-width: 800px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: relative; top: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">
+        <img src="logo.png" alt="Logo">
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Kategori</h3>
+      <ul>
+        <li><a href="#" data-filter="sate"><span class="cat-icon">🍢</span> Sate & Grill</a></li>
+        <li><a href="#" data-filter="sup"><span class="cat-icon">🍲</span> Sup & Kuah</a></li>
+        <li><a href="#" data-filter="goreng"><span class="cat-icon">🍳</span> Goreng</a></li>
+        <li><a href="#" data-filter="tradisional"><span class="cat-icon">🥘</span> Tradisional</a></li>
+        <li><a href="#" data-filter="penutup"><span class="cat-icon">🍮</span> Penutup</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <div class="grid">
+
+        <a class="card" href="sate.html" data-category="sate">
+          <img src="sate2.jpeg" alt="Sate Ayam Madura">
+          <div class="info">
+            <span class="badge">1 Resep</span>
+            <h3>Sate Ayam Madura</h3>
+          </div>
+        </a>
+
+        <a class="card" href="bakso.html" data-category="sup">
+          <img src="bakso.jpg" alt="Bakso Pakde Kumis">
+          <div class="info">
+            <span class="badge">2 Resep</span>
+            <h3>Bakso Pakde Kumis</h3>
+          </div>
+        </a>
+
+        <a class="card" href="rendang.html" data-category="tradisional">
+          <img src="rendang.jpg" alt="Rendang Uni">
+          <div class="info">
+            <span class="badge">3 Resep</span>
+            <h3>Rendang Uni</h3>
+          </div>
+        </a>
+
+        <a class="card" href="soto.html" data-category="sup">
+          <img src="soto.jpg" alt="Soto Ayam Lamongan">
+          <div class="info">
+            <span class="badge">4 Resep</span>
+            <h3>Soto Ayam Lamongan</h3>
+          </div>
+        </a>
+
+        <a class="card" href="nasigoreng.html" data-category="goreng">
+          <img src="nasigoreng3.jpg" alt="Nasi Goreng Spesial">
+          <div class="info">
+            <span class="badge">5 Resep</span>
+            <h3>Nasi Goreng Spesial</h3>
+          </div>
+        </a>
+
+        <a class="card" href="bubur.html" data-category="penutup">
+          <img src="bubur.jpg" alt="Bubur Jawa">
+          <div class="info">
+            <span class="badge">6 Resep</span>
+            <h3>Bubur Jawa</h3>
+          </div>
+        </a>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="small">© 2025 | Website Resep Masakan</div>
+  </footer>
+
+  <!-- FILTER SCRIPT -->
+  <script>
+    const filterLinks = document.querySelectorAll(".sidebar a");
+    const cards = document.querySelectorAll(".card");
+
+    filterLinks.forEach(link => {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const filter = this.getAttribute("data-filter");
+
+        filterLinks.forEach(l => l.classList.remove("active-cat"));
+        this.classList.add("active-cat");
+
+        cards.forEach(card => {
+          const kategori = card.getAttribute("data-category");
+          card.style.display = (kategori === filter) ? "block" : "none";
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
